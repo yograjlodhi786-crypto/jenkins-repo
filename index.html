@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETFLIX | Unlimited Entertainment</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(#000, transparent);
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+.signin {
+    background: #e50914;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 120px 7%;
+    background:
+    linear-gradient(90deg, #080808 5%, transparent 100%),
+    linear-gradient(0deg, #080808, transparent 70%),
+    radial-gradient(circle at 75% 35%, #a60016, #31000c 45%, #080808 75%);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 8vw, 90px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 20px 0;
+    text-shadow: 0 5px 20px black;
+}
+
+.hero h1 span {
+    color: #e50914;
+}
+
+.hero p {
+    line-height: 1.7;
+    color: #ddd;
+    font-size: 17px;
+}
+
+.details {
+    margin: 20px 0;
+    color: #46d369;
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+}
+
+.play {
+    background: white;
+    color: black;
+}
+
+.info {
+    background: #555;
+    color: white;
+}
+
+.section {
+    padding: 25px 5%;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.movie {
+    height: 230px;
+    border-radius: 10px;
+    display: flex;
+    align-items: end;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .4s;
+    background: var(--bg);
+}
+
+.movie::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.9));
+}
+
+.movie:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 30px #e5091460;
+}
+
+.movie h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 19px;
+}
+
+.m1 { --bg: linear-gradient(140deg,#f05b24,#5c1010 65%,#080808); }
+.m2 { --bg: linear-gradient(140deg,#187caa,#141b4b 65%,#080808); }
+.m3 { --bg: linear-gradient(140deg,#7e3c9c,#241033 65%,#080808); }
+.m4 { --bg: linear-gradient(140deg,#a18a35,#403012 65%,#080808); }
+.m5 { --bg: linear-gradient(140deg,#268b63,#102d29 65%,#080808); }
+.m6 { --bg: linear-gradient(140deg,#b12a44,#32101f 65%,#080808); }
+.m7 { --bg: linear-gradient(140deg,#4c6cae,#151c3b 65%,#080808); }
+.m8 { --bg: linear-gradient(140deg,#c66d35,#411c18 65%,#080808); }
+.m9 { --bg: linear-gradient(140deg,#4a858c,#142c3a 65%,#080808); }
+.m10 { --bg: linear-gradient(140deg,#865b35,#281b16 65%,#080808); }
+
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    color: #777;
+    border-top: 1px solid #222;
+    margin-top: 50px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #181818;
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 450px;
+    width: 100%;
+    border: 1px solid #444;
+}
+
+.modal-content h2 {
+    color: #e50914;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.close {
+    float: right;
+    background: #e50914;
+    border: none;
+    color: white;
+    padding: 7px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+@media(max-width: 850px) {
+    .movies {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    nav a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 15px;
+    }
+    .logo {
+        font-size: 25px;
+    }
+    nav a {
+        display: none;
+    }
+    .hero {
+        min-height: 600px;
+        padding: 110px 22px;
+    }
+    .movies {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .movie {
+        height: 190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NETFLIX</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#trending">Trending</a>
+        <a href="#movies">Movies</a>
+        <a href="#series">Series</a>
+        <button class="signin" onclick="showMessage('Welcome to Netflix!')">
+            Sign In
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h4>🔥 NETFLIX ORIGINAL</h4>
+
+        <h1>THE <span>LAST</span> SIGNAL</h1>
+
+        <div class="details">
+            98% Match | 2026 | 4K Ultra HD
+        </div>
+
+        <p>
+            When a mysterious signal interrupts the world's networks,
+            one young engineer discovers a secret that could change
+            the future of humanity forever.
+        </p>
+
+        <div class="buttons">
+            <button class="btn play" onclick="showMessage('Preview coming soon!')">
+                ▶ Play
+            </button>
+
+            <button class="btn info" onclick="showInfo()">
+                ⓘ More Info
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="trending">
+    <h2>🔥 Trending Now</h2>
+
+    <div class="movies">
+        <div class="movie m1" onclick="openMovie('Dark Universe')">
+            <h3>Dark Universe</h3>
+        </div>
+
+        <div class="movie m2" onclick="openMovie('Blue Planet')">
+            <h3>Blue Planet</h3>
+        </div>
+
+        <div class="movie m3" onclick="openMovie('Magic World')">
+            <h3>Magic World</h3>
+        </div>
+
+        <div class="movie m4" onclick="openMovie('Golden Empire')">
+            <h3>Golden Empire</h3>
+        </div>
+
+        <div class="movie m5" onclick="openMovie('Wild Kingdom')">
+            <h3>Wild Kingdom</h3>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="movies">
+    <h2>🎬 Popular Movies</h2>
+
+    <div class="movies">
+        <div class="movie m6" onclick="openMovie('Red Horizon')">
+            <h3>Red Horizon</h3>
+        </div>
+
+        <div class="movie m7" onclick="openMovie('The Mystery')">
+            <h3>The Mystery</h3>
+        </div>
+
+        <div class="movie m8" onclick="openMovie('Last Kingdom')">
+            <h3>Last Kingdom</h3>
+        </div>
+
+        <div class="movie m9" onclick="openMovie('Ocean Secrets')">
+            <h3>Ocean Secrets</h3>
+        </div>
+
+        <div class="movie m10" onclick="openMovie('Hidden Truth')">
+            <h3>Hidden Truth</h3>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="series">
+    <h2>✨ Popular Series</h2>
+
+    <div class="movies">
+        <div class="movie m3" onclick="openMovie('Shadow City')">
+            <h3>Shadow City</h3>
+        </div>
+
+        <div class="movie m5" onclick="openMovie('Nature World')">
+            <h3>Nature World</h3>
+        </div>
+
+        <div class="movie m2" onclick="openMovie('Future Code')">
+            <h3>Future Code</h3>
+        </div>
+
+        <div class="movie m6" onclick="openMovie('Crimson Night')">
+            <h3>Crimson Night</h3>
+        </div>
+
+        <div class="movie m1" onclick="openMovie('Fire Storm')">
+            <h3>Fire Storm</h3>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2 style="color:#e50914">NETFLIX</h2>
+    <p>Unlimited Entertainment. Anytime. Anywhere.</p>
+    <p style="margin-top:15px">
+        Netflix-inspired educational demo website.
+    </p>
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2 id="modalTitle">Movie Title</h2>
+        <p id="modalDescription">
+            Discover your next favorite story.
+        </p>
+        <br>
+        <button class="btn play" onclick="showMessage('Preview coming soon!')">
+            ▶ Play Preview
+        </button>
+    </div>
+</div>
+
+<script>
+function showMessage(message) {
+    alert(message);
+}
+
+function showInfo() {
+    document.getElementById("modalTitle").innerText =
+        "THE LAST SIGNAL";
+
+    document.getElementById("modalDescription").innerText =
+        "A mysterious signal appears across the world. A young engineer must uncover its origin before time runs out.";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function openMovie(title) {
+    document.getElementById("modalTitle").innerText = title;
+
+    document.getElementById("modalDescription").innerText =
+        "Welcome to " + title +
+        "! Explore this exciting fictional entertainment title.";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>
+
